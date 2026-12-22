@@ -1,0 +1,946 @@
+[
+ {
+  "id": "T01",
+  "grupo": "tipico",
+  "descripcion": "El router está totalmente apagado",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-sin-corriente"
+  }
+ },
+ {
+  "id": "T02",
+  "grupo": "tipico",
+  "descripcion": "El router no contesta y al reiniciarlo vuelve un rato",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "no-responde",
+   "ping-exterior": "no-responde",
+   "reinicio": "mejora"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-bloqueado"
+  }
+ },
+ {
+  "id": "T03",
+  "grupo": "tipico",
+  "descripcion": "El router no contesta ni después de reiniciarlo",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "no-responde",
+   "ping-exterior": "no-responde",
+   "reinicio": "igual"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-averiado"
+  }
+ },
+ {
+  "id": "T04",
+  "grupo": "tipico",
+  "descripcion": "Ningún dispositivo consigue dirección IP",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "autoasignada",
+   "reinicio": "igual"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "dhcp"
+  }
+ },
+ {
+  "id": "T05",
+  "grupo": "tipico",
+  "descripcion": "Luz de Internet roja y fija",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "roja-fija",
+   "incidencia-zona": "no",
+   "reinicio": "igual",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "fallo-registro"
+  }
+ },
+ {
+  "id": "T06",
+  "grupo": "tipico",
+  "descripcion": "Luz de Internet roja y parpadeando",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "roja-parpadea",
+   "incidencia-zona": "no",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "fibra-danada"
+  }
+ },
+ {
+  "id": "T07",
+  "grupo": "tipico",
+  "descripcion": "Luz roja parpadeando, pero hay una incidencia en la zona",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "roja-parpadea",
+   "incidencia-zona": "si",
+   "duracion": "mas-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "incidencia-operador"
+  }
+ },
+ {
+  "id": "T08",
+  "grupo": "tipico",
+  "descripcion": "Incidencia en la zona con el router normal",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "si",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "incidencia-operador"
+  }
+ },
+ {
+  "id": "T09",
+  "grupo": "tipico",
+  "descripcion": "El router contesta, Internet no",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "ping-exterior": "no-responde",
+   "reinicio": "igual",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "averia-linea"
+  }
+ },
+ {
+  "id": "T10",
+  "grupo": "tipico",
+  "descripcion": "Router encendido con la luz de Internet apagada",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "apagada",
+   "incidencia-zona": "no",
+   "reinicio": "igual",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "averia-linea"
+  }
+ },
+ {
+  "id": "T11",
+  "grupo": "tipico",
+  "descripcion": "Lento a cualquier hora, también por cable",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "baja",
+   "momento": "siempre"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "averia-linea"
+  }
+ },
+ {
+  "id": "T12",
+  "grupo": "tipico",
+  "descripcion": "Se corta en toda la casa, también por cable, y reiniciar no ayuda",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "momento": "siempre",
+   "reinicio": "igual"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "averia-linea"
+  }
+ },
+ {
+  "id": "T13",
+  "grupo": "tipico",
+  "descripcion": "Lento por la noche, también por cable",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "baja",
+   "momento": "noche"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "congestion-operador"
+  }
+ },
+ {
+  "id": "T14",
+  "grupo": "tipico",
+  "descripcion": "Hay conexión, pero no se encuentra ninguna web",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "ping-exterior": "responde",
+   "error-navegador": "servidor-no-encontrado"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "T15",
+  "grupo": "tipico",
+  "descripcion": "Por cable funciona y nadie ve la red wifi",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "funciona",
+   "wifi-visible": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "wifi-apagado"
+  }
+ },
+ {
+  "id": "T16",
+  "grupo": "tipico",
+  "descripcion": "Se cambió la contraseña y la red la rechaza en todos",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "funciona",
+   "wifi-visible": "si",
+   "acceso-wifi": "clave-rechazada",
+   "cambio-reciente": "clave"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "clave-wifi"
+  }
+ },
+ {
+  "id": "T17",
+  "grupo": "tipico",
+  "descripcion": "Un móvil no entra: contraseña incorrecta",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "clave-rechazada",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "clave-wifi"
+  }
+ },
+ {
+  "id": "T18",
+  "grupo": "tipico",
+  "descripcion": "Lento por wifi y mejora junto al router",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "contratada",
+   "mejora-cerca": "si",
+   "interferencias": "no",
+   "momento": "siempre"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cobertura"
+  }
+ },
+ {
+  "id": "T19",
+  "grupo": "tipico",
+  "descripcion": "Un portátil se corta lejos del router",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "mejora-cerca": "si",
+   "interferencias": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cobertura"
+  }
+ },
+ {
+  "id": "T20",
+  "grupo": "tipico",
+  "descripcion": "Cortes por wifi con un microondas al lado del router",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "funciona",
+   "mejora-cerca": "no",
+   "interferencias": "si",
+   "momento": "siempre"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "interferencias"
+  }
+ },
+ {
+  "id": "T21",
+  "grupo": "tipico",
+  "descripcion": "Contratados 600 Mbps y por cable se clava en 95",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "tope-95"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "enlace-100"
+  }
+ },
+ {
+  "id": "T22",
+  "grupo": "tipico",
+  "descripcion": "Solo el ordenador de mesa, por cable, se clava en 95",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "un-dispositivo",
+   "conexion": "cable",
+   "velocidad-cable": "tope-95",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "enlace-100"
+  }
+ },
+ {
+  "id": "T23",
+  "grupo": "tipico",
+  "descripcion": "Solo falla el ordenador que va por cable",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "cable",
+   "error-navegador": "otro",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cable-red"
+  }
+ },
+ {
+  "id": "T24",
+  "grupo": "tipico",
+  "descripcion": "Un móvil en modo avión",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "adaptador-desactivado"
+  }
+ },
+ {
+  "id": "T25",
+  "grupo": "tipico",
+  "descripcion": "Un portátil deja de navegar tras una actualización",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "error-navegador": "otro",
+   "vpn": "no",
+   "cambio-reciente": "actualizacion"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "controlador-red"
+  }
+ },
+ {
+  "id": "T26",
+  "grupo": "tipico",
+  "descripcion": "Un aparato antiguo no ve la red y los demás sí",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "banda-incompatible"
+  }
+ },
+ {
+  "id": "T27",
+  "grupo": "tipico",
+  "descripcion": "Un portátil dice que el reloj está adelantado",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "error-navegador": "certificado",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "reloj"
+  }
+ },
+ {
+  "id": "T28",
+  "grupo": "tipico",
+  "descripcion": "Un portátil con VPN no navega",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "error-navegador": "otro",
+   "vpn": "si",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "vpn-cortafuegos"
+  }
+ },
+ {
+  "id": "T29",
+  "grupo": "tipico",
+  "descripcion": "Una web va con datos, pero no en casa, y hay VPN",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "una-web",
+   "web-con-datos": "si",
+   "vpn": "si"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "vpn-cortafuegos"
+  }
+ },
+ {
+  "id": "T30",
+  "grupo": "tipico",
+  "descripcion": "Solo un ordenador va lento",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "mejora-cerca": "no",
+   "interferencias": "no",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "equipo-cargado"
+  }
+ },
+ {
+  "id": "T31",
+  "grupo": "tipico",
+  "descripcion": "Solo un portátil pierde el wifi cada poco",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "mejora-cerca": "no",
+   "interferencias": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "ahorro-energia"
+  }
+ },
+ {
+  "id": "T32",
+  "grupo": "tipico",
+  "descripcion": "Una web no abre ni con los datos del móvil",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "una-web",
+   "web-con-datos": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "web-caida"
+  }
+ },
+ {
+  "id": "T33",
+  "grupo": "tipico",
+  "descripcion": "Va lento cuando alguien descarga o ve vídeo",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "contratada",
+   "mejora-cerca": "no",
+   "interferencias": "no",
+   "momento": "uso"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "saturacion-casa"
+  }
+ },
+ {
+  "id": "T34",
+  "grupo": "tipico",
+  "descripcion": "Una web va con datos, pero no en casa, sin VPN",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "una-web",
+   "web-con-datos": "si",
+   "vpn": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "T35",
+  "grupo": "tipico",
+  "descripcion": "Un portátil no encuentra ninguna web",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "error-navegador": "servidor-no-encontrado",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "I01",
+  "grupo": "incompleto",
+  "descripcion": "No se ha probado el cable y nadie ve la red wifi",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": null,
+   "wifi-visible": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "wifi-apagado"
+  }
+ },
+ {
+  "id": "I02",
+  "grupo": "incompleto",
+  "descripcion": "Solo se sabe que por cable funciona",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": null,
+   "incidencia-zona": null,
+   "cable": "funciona",
+   "wifi-visible": null,
+   "acceso-wifi": null
+  },
+  "espera": {
+   "tipo": "tramo",
+   "nombre": "wifi"
+  }
+ },
+ {
+  "id": "I03",
+  "grupo": "incompleto",
+  "descripcion": "Va lento y mejora cerca del router; sin test por cable",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": null,
+   "mejora-cerca": "si",
+   "interferencias": null,
+   "momento": null
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cobertura"
+  }
+ },
+ {
+  "id": "I04",
+  "grupo": "incompleto",
+  "descripcion": "Solo falla un dispositivo y no se sabe nada más",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": null,
+   "wifi-dispositivo": null,
+   "wifi-visible": null,
+   "acceso-wifi": null,
+   "error-navegador": null,
+   "vpn": null,
+   "cambio-reciente": null
+  },
+  "espera": {
+   "tipo": "tramo",
+   "nombre": "dispositivo"
+  }
+ },
+ {
+  "id": "I05",
+  "grupo": "incompleto",
+  "descripcion": "Falla todo, no se hacen pruebas técnicas y reiniciar ayuda",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": null,
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": null,
+   "ping-router": null,
+   "ping-exterior": null,
+   "reinicio": "mejora"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-bloqueado"
+  }
+ },
+ {
+  "id": "I06",
+  "grupo": "incompleto",
+  "descripcion": "El router está apagado y no se sabe dónde falla",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": null,
+   "router-encendido": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-sin-corriente"
+  }
+ },
+ {
+  "id": "I07",
+  "grupo": "incompleto",
+  "descripcion": "Solo falla una web y no se ha probado con datos",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "una-web",
+   "web-con-datos": null,
+   "vpn": null
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "web-caida"
+  }
+ },
+ {
+  "id": "I08",
+  "grupo": "incompleto",
+  "descripcion": "Va lento y no se sabe nada más",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": null,
+   "mejora-cerca": null,
+   "interferencias": null,
+   "momento": null
+  },
+  "espera": {
+   "tipo": "ninguna",
+   "nombre": "nil"
+  }
+ },
+ {
+  "id": "X01",
+  "grupo": "extremo",
+  "descripcion": "No se responde a nada",
+  "respuestas": {
+   "problema": null,
+   "alcance": null
+  },
+  "espera": {
+   "tipo": "ninguna",
+   "nombre": "nil"
+  }
+ },
+ {
+  "id": "X02",
+  "grupo": "extremo",
+  "descripcion": "Se contradice: la fibra falla, pero por cable funciona",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "roja-parpadea",
+   "incidencia-zona": "no",
+   "cable": "funciona"
+  },
+  "espera": {
+   "tipo": "tramo",
+   "nombre": "wifi"
+  },
+  "contradiccion": "K02"
+ },
+ {
+  "id": "X03",
+  "grupo": "extremo",
+  "descripcion": "Se contradice: el router está apagado, pero responde",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "no",
+   "ping-router": "responde"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-sin-corriente"
+  },
+  "contradiccion": "K01"
+ },
+ {
+  "id": "X04",
+  "grupo": "extremo",
+  "descripcion": "Se contradice: no tiene IP válida, pero llega a Internet",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "autoasignada",
+   "ping-exterior": "responde"
+  },
+  "espera": {
+   "tipo": "ninguna",
+   "nombre": "nil"
+  },
+  "contradiccion": "K03"
+ },
+ {
+  "id": "X05",
+  "grupo": "extremo",
+  "descripcion": "Dos averías a la vez: poca cobertura y mucho uso",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "contratada",
+   "mejora-cerca": "si",
+   "interferencias": "no",
+   "momento": "uso"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cobertura"
+  },
+  "tambien": [
+   "saturacion-casa"
+  ]
+ },
+ {
+  "id": "X06",
+  "grupo": "extremo",
+  "descripcion": "El router ignora los ping, pero Internet responde",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "no-responde",
+   "ping-exterior": "responde",
+   "error-navegador": "servidor-no-encontrado"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "X07",
+  "grupo": "extremo",
+  "descripcion": "Luz roja parpadeando, pero el usuario no está seguro",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": [
+    "roja-parpadea",
+    0.7
+   ],
+   "incidencia-zona": [
+    "no",
+    0.7
+   ],
+   "duracion": null
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "fibra-danada"
+  }
+ },
+ {
+  "id": "X08",
+  "grupo": "extremo",
+  "descripcion": "Todo responde y aun así no navega",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "ping-exterior": "responde",
+   "error-navegador": "otro"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "X09",
+  "grupo": "extremo",
+  "descripcion": "Cortes en toda la casa que se van al reiniciar",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "momento": "siempre",
+   "reinicio": "mejora"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-bloqueado"
+  }
+ },
+ {
+  "id": "X10",
+  "grupo": "extremo",
+  "descripcion": "Cortes con la luz roja parpadeando",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "roja-parpadea",
+   "incidencia-zona": "no"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "fibra-danada"
+  }
+ }
+]
