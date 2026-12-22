@@ -1,0 +1,10 @@
+{
+  "router": {"titulo": "Router", "descripcion": "El aparato que reparte la conexión en casa.", "que_hacer": ["Apaga el router, espera 30 segundos y enciéndelo.", "Si sigue igual, llama a tu operador y pide que lo revise."]},
+  "acceso": {"titulo": "Línea del operador", "descripcion": "La fibra y la red de tu compañía, desde la calle hasta el router.", "que_hacer": ["Comprueba que el cable de fibra está bien conectado y sin dobleces.", "Llama a tu operador y da parte de la avería."]},
+  "wifi": {"titulo": "Wifi", "descripcion": "La red inalámbrica de casa.", "que_hacer": ["Reinicia el router: a veces solo se bloquea su parte wifi.", "En el dispositivo, olvida la red y vuelve a conectarte.", "Ponte al lado del router y prueba de nuevo."]},
+  "cableado": {"titulo": "Cable de red", "descripcion": "El cable Ethernet y los puertos que une.", "que_hacer": ["Prueba con otro cable.", "Prueba en otro puerto del router."]},
+  "dispositivo": {"titulo": "Dispositivo", "descripcion": "El móvil, ordenador o tele que falla.", "que_hacer": ["Reinicia el dispositivo.", "Olvida la red wifi y vuelve a conectarte.", "Instala las actualizaciones pendientes."]},
+  "dns": {"titulo": "DNS", "descripcion": "El servicio que traduce el nombre de una web a su dirección.", "que_hacer": ["Reinicia el router.", "Cambia el DNS a 1.1.1.1 o 8.8.8.8."]},
+  "servicio-externo": {"titulo": "Web o aplicación", "descripcion": "Los servidores de la web que intentas abrir.", "que_hacer": ["Espera un rato y vuelve a probar."]},
+  "uso-interno": {"titulo": "Uso en casa", "descripcion": "Todo lo que usa la conexión a la vez.", "que_hacer": ["Pausa las descargas y vuelve a probar."]}
+}

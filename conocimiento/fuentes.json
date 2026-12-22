@@ -1,0 +1,86 @@
+{
+  "F1": {
+    "autor": "Movistar",
+    "titulo": "Qué significan las luces LED del router Movistar",
+    "url": "https://www.movistar.es/atencion-cliente/luces-router",
+    "aporta": "Significado de cada luz del router y qué hacer en cada caso"
+  },
+  "F2": {
+    "autor": "Ofcom",
+    "titulo": "Get help with broadband and Wi-Fi problems",
+    "url": "https://www.ofcom.org.uk/phones-and-broadband/service-quality/broadband-wifi-help",
+    "aporta": "Pasos para una conexión caída o lenta, prueba por cable y cuándo llamar al operador"
+  },
+  "F3": {
+    "autor": "Microsoft",
+    "titulo": "Fix Wi-Fi connection issues in Windows",
+    "url": "https://support.microsoft.com/help/10741",
+    "aporta": "Cómo aislar el fallo entre dispositivo, router y operador; ping, dirección IP, DNS y controlador"
+  },
+  "F4": {
+    "autor": "Microsoft",
+    "titulo": "How to use automatic TCP/IP addressing without a DHCP server",
+    "url": "https://support.microsoft.com/kb/220874",
+    "aporta": "Significado de una dirección 169.254.x.x"
+  },
+  "F5": {
+    "autor": "Comunidad Movistar",
+    "titulo": "Router wifi6 go (respuesta sobre la tarjeta de red y el tope de 95 Mbps)",
+    "url": "https://comunidad.movistar.es/discussions/soporte-fibra-optica/router-wifi6-go/5218078/replies/5218096",
+    "aporta": "Por qué la velocidad se queda clavada cerca de 95 Mbps"
+  },
+  "F6": {
+    "autor": "Ofcom",
+    "titulo": "Improving your wifi experience",
+    "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/improving-your-wifi-experience",
+    "aporta": "Cobertura, paredes, colocación del router, bandas y repetidores"
+  },
+  "F7": {
+    "autor": "Google",
+    "titulo": "Get help with common error messages in Chrome",
+    "url": "https://support.google.com/chrome/answer/95669?hl=en-GB",
+    "aporta": "Errores de certificado por fecha y hora incorrectas"
+  },
+  "F8": {
+    "autor": "Paessler",
+    "titulo": "DNS Troubleshooting: 5 Steps to Fix DNS Errors",
+    "url": "https://blog.paessler.com/dns-troubleshooting-how-to-fix-dns-issues-fast",
+    "aporta": "Cómo distinguir un fallo de DNS de una caída de la conexión"
+  },
+  "F9": {
+    "autor": "Ofcom",
+    "titulo": "Latest home broadband performance trends revealed (2023)",
+    "url": "https://www.ofcom.org.uk/news-centre/2023/latest-home-broadband-performance-trends-revealed",
+    "aporta": "Bajada de velocidad en hora punta por congestión de la red"
+  },
+  "F10": {
+    "autor": "Ministerio de la Presidencia",
+    "titulo": "Real Decreto 899/2009, carta de derechos del usuario de los servicios de comunicaciones electrónicas (art. 16)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-8961",
+    "aporta": "Compensación automática por la interrupción del acceso a Internet"
+  },
+  "F11": {
+    "autor": "Shortliffe, E. H. y Buchanan, B. G.",
+    "titulo": "A model of inexact reasoning in medicine. Mathematical Biosciences, 23, 351-379 (1975)",
+    "url": "https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-11.pdf",
+    "aporta": "Factores de certeza y cómo combinarlos (modelo de MYCIN)"
+  },
+  "F12": {
+    "autor": "Valero Carreras, D.",
+    "titulo": "Ingeniería del Conocimiento, temas 3.1 a 3.4 (UCAM, curso 2026/27)",
+    "url": "",
+    "aporta": "Etapas de adquisición, encadenamiento, manejo de conflictos, validación y ajuste"
+  },
+  "F13": {
+    "autor": "Foro BandaAncha",
+    "titulo": "Casos reales de fallo de DNS (hilos 675447 y 1691681)",
+    "url": "https://bandaancha.eu/foros/que-cosas-mas-raras-hace-conexion-675447",
+    "aporta": "Averías resueltas al cambiar el DNS aunque el navegador no diera un error de DNS"
+  },
+  "DED": {
+    "autor": "Elaboración propia",
+    "titulo": "Deducción a partir del esquema de red de una casa",
+    "url": "",
+    "aporta": "Consecuencias lógicas de por dónde pasa la conexión"
+  }
+}

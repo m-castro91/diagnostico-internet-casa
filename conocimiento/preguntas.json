@@ -1,0 +1,263 @@
+[
+  {
+    "variable": "problema",
+    "texto": "¿Qué te pasa con Internet?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "sin-conexion", "etiqueta": "No funciona nada", "hecho": "No hay conexión"},
+      {"valor": "lenta", "etiqueta": "Va muy lento", "hecho": "La conexión va lenta"},
+      {"valor": "cortes", "etiqueta": "Se corta cada poco", "hecho": "La conexión se corta"}
+    ],
+    "mostrar_si": [{}]
+  },
+  {
+    "variable": "alcance",
+    "texto": "¿Dónde falla?",
+    "ayuda": "Pruébalo con otro móvil u otro ordenador conectado a la misma red.",
+    "opciones": [
+      {"valor": "todos", "etiqueta": "En todos los dispositivos de casa", "hecho": "Falla en todos los dispositivos"},
+      {"valor": "un-dispositivo", "etiqueta": "Solo en un dispositivo", "hecho": "Solo falla en un dispositivo"},
+      {"valor": "una-web", "etiqueta": "Solo con una web o una aplicación", "hecho": "Solo falla una web o aplicación"}
+    ],
+    "mostrar_si": [{}]
+  },
+  {
+    "variable": "conexion",
+    "texto": "¿Cómo se conecta ese dispositivo al router?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "wifi", "etiqueta": "Por wifi", "hecho": "El dispositivo usa wifi"},
+      {"valor": "cable", "etiqueta": "Con un cable de red", "hecho": "El dispositivo usa cable"}
+    ],
+    "mostrar_si": [{"alcance": ["un-dispositivo"]}]
+  },
+  {
+    "variable": "router-encendido",
+    "texto": "¿El router tiene alguna luz encendida?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí", "hecho": "El router está encendido"},
+      {"valor": "no", "etiqueta": "No, está totalmente apagado", "hecho": "El router no tiene ninguna luz"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null]}]
+  },
+  {
+    "variable": "luz-internet",
+    "texto": "¿Cómo está la luz de Internet del router?",
+    "ayuda": "Suele llevar un icono de globo, una @ o el texto «Internet», «PON» o «LOS».",
+    "opciones": [
+      {"valor": "correcta", "etiqueta": "Fija, en azul, verde o blanco", "hecho": "La luz de Internet es la normal"},
+      {"valor": "roja-parpadea", "etiqueta": "Roja y parpadeando", "hecho": "La luz de Internet parpadea en rojo"},
+      {"valor": "roja-fija", "etiqueta": "Roja y fija", "hecho": "La luz de Internet está roja y fija"},
+      {"valor": "apagada", "etiqueta": "Apagada", "hecho": "La luz de Internet está apagada"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null]}]
+  },
+  {
+    "variable": "incidencia-zona",
+    "texto": "¿Hay una incidencia de tu operador en la zona?",
+    "ayuda": "Míralo con los datos del móvil en la web o la app de tu operador, en Downdetector, o pregunta a un vecino con la misma compañía.",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí, hay un aviso o le pasa a más gente", "hecho": "Hay una incidencia en la zona"},
+      {"valor": "no", "etiqueta": "No hay ningún aviso", "hecho": "No hay incidencias en la zona"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null]}]
+  },
+  {
+    "variable": "cable",
+    "texto": "Con un ordenador conectado por cable al router, ¿va bien?",
+    "ayuda": "Es la mejor prueba para saber si el problema es el wifi. Desactiva el wifi del ordenador mientras lo pruebas.",
+    "opciones": [
+      {"valor": "funciona", "etiqueta": "Sí, por cable va bien", "hecho": "Por cable funciona"},
+      {"valor": "falla", "etiqueta": "No, por cable también falla", "hecho": "Por cable también falla"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+  },
+  {
+    "variable": "velocidad-cable",
+    "texto": "En un test de velocidad con un ordenador conectado por cable, ¿qué sale?",
+    "ayuda": "Compáralo con la velocidad de tu contrato. Cierra antes las descargas.",
+    "opciones": [
+      {"valor": "contratada", "etiqueta": "Más o menos lo que tengo contratado", "hecho": "Por cable se alcanza la velocidad contratada"},
+      {"valor": "tope-95", "etiqueta": "Se clava cerca de 95 Mbps y tengo contratado más", "hecho": "Por cable la velocidad se clava cerca de 95 Mbps"},
+      {"valor": "baja", "etiqueta": "Bastante menos de lo contratado", "hecho": "Por cable la velocidad también es baja"}
+    ],
+    "mostrar_si": [
+      {"problema": ["lenta"], "alcance": ["todos", null]},
+      {"problema": ["lenta"], "alcance": ["un-dispositivo"], "conexion": ["cable"]}
+    ]
+  },
+  {
+    "variable": "wifi-dispositivo",
+    "texto": "En ese dispositivo, ¿está activado el wifi y desactivado el modo avión?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí", "hecho": "El wifi del dispositivo está activado"},
+      {"valor": "no", "etiqueta": "No, estaba apagado o en modo avión", "hecho": "El wifi del dispositivo está apagado o en modo avión"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "conexion": ["wifi", null]}]
+  },
+  {
+    "variable": "wifi-visible",
+    "texto": "En la lista de redes wifi, ¿aparece la tuya?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí, aparece", "hecho": "La red wifi aparece en la lista"},
+      {"valor": "no", "etiqueta": "No aparece", "hecho": "La red wifi no aparece en la lista"}
+    ],
+    "mostrar_si": [
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["funciona", null]},
+      {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "conexion": ["wifi", null], "wifi-dispositivo": ["si", null]}
+    ]
+  },
+  {
+    "variable": "acceso-wifi",
+    "texto": "Al conectarte a tu wifi, ¿acepta la contraseña?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "conecta", "etiqueta": "Sí, se conecta", "hecho": "El dispositivo se conecta al wifi"},
+      {"valor": "clave-rechazada", "etiqueta": "No, dice que la contraseña es incorrecta", "hecho": "El wifi rechaza la contraseña"}
+    ],
+    "mostrar_si": [
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["funciona", null], "wifi-visible": ["si", null]},
+      {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "conexion": ["wifi", null], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null]}
+    ]
+  },
+  {
+    "variable": "direccion-ip",
+    "texto": "¿Qué dirección IP tiene el dispositivo?",
+    "ayuda": "En Windows, escribe «ipconfig» en el símbolo del sistema. En el móvil, toca los detalles de la red wifi.",
+    "opciones": [
+      {"valor": "valida", "etiqueta": "Empieza por 192.168, 10 o 172", "hecho": "El dispositivo tiene una dirección IP válida"},
+      {"valor": "autoasignada", "etiqueta": "Empieza por 169.254 o se queda en «Obteniendo dirección IP»", "hecho": "El dispositivo no consigue una dirección IP"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
+  },
+  {
+    "variable": "ping-router",
+    "texto": "Si haces ping al router, ¿responde?",
+    "ayuda": "En el símbolo del sistema o la terminal, escribe «ping 192.168.1.1» (o la puerta de enlace que salga en «ipconfig»).",
+    "opciones": [
+      {"valor": "responde", "etiqueta": "Sí, responde", "hecho": "El router responde al ping"},
+      {"valor": "no-responde", "etiqueta": "No responde", "hecho": "El router no responde al ping"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]}]
+  },
+  {
+    "variable": "ping-exterior",
+    "texto": "Y si haces ping a 8.8.8.8, ¿responde?",
+    "ayuda": "Es un servidor de Google. Escribe «ping 8.8.8.8»: si contesta, la conexión con el exterior funciona.",
+    "opciones": [
+      {"valor": "responde", "etiqueta": "Sí, responde", "hecho": "Internet responde al ping"},
+      {"valor": "no-responde", "etiqueta": "No responde", "hecho": "Internet no responde al ping"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]}]
+  },
+  {
+    "variable": "web-con-datos",
+    "texto": "Con los datos del móvil, sin el wifi de casa, ¿funciona esa web o aplicación?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí, con datos funciona", "hecho": "La web funciona con los datos del móvil"},
+      {"valor": "no", "etiqueta": "No, tampoco funciona", "hecho": "La web tampoco funciona con los datos del móvil"}
+    ],
+    "mostrar_si": [{"alcance": ["una-web"]}]
+  },
+  {
+    "variable": "error-navegador",
+    "texto": "¿Qué mensaje da el navegador?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "servidor-no-encontrado", "etiqueta": "«No se encuentra el servidor» o un error con «DNS»", "hecho": "El navegador no encuentra el servidor"},
+      {"valor": "certificado", "etiqueta": "«La conexión no es privada» o «Tu reloj está adelantado»", "hecho": "El navegador da un error de certificado o de reloj"},
+      {"valor": "otro", "etiqueta": "Otro mensaje o ninguno", "hecho": "El navegador da otro error"}
+    ],
+    "mostrar_si": [
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "ping-exterior": ["responde"]},
+      {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}
+    ]
+  },
+  {
+    "variable": "mejora-cerca",
+    "texto": "Si te pones al lado del router, ¿va mejor?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí, mejora mucho", "hecho": "Mejora cerca del router"},
+      {"valor": "no", "etiqueta": "No, va igual de mal", "hecho": "No mejora cerca del router"}
+    ],
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+  },
+  {
+    "variable": "interferencias",
+    "texto": "¿Tiene el router cerca un microondas, un vigilabebés o un teléfono inalámbrico, o ves muchas redes wifi de vecinos?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí", "hecho": "Hay aparatos o redes que interfieren"},
+      {"valor": "no", "etiqueta": "No", "hecho": "No hay interferencias a la vista"}
+    ],
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+  },
+  {
+    "variable": "momento",
+    "texto": "¿Cuándo pasa?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "siempre", "etiqueta": "A cualquier hora", "hecho": "Pasa a cualquier hora"},
+      {"valor": "noche", "etiqueta": "Sobre todo por la noche", "hecho": "Pasa sobre todo por la noche"},
+      {"valor": "uso", "etiqueta": "Cuando alguien descarga, juega o ve vídeo", "hecho": "Pasa cuando alguien usa mucho la conexión"}
+    ],
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", null], "velocidad-cable": ["contratada", "baja", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+  },
+  {
+    "variable": "reinicio",
+    "texto": "¿Has reiniciado el router? ¿Qué pasó?",
+    "ayuda": "Apágalo, espera 30 segundos y enciéndelo. Tarda unos minutos en volver a conectarse.",
+    "opciones": [
+      {"valor": "mejora", "etiqueta": "Sí, y funcionó un tiempo", "hecho": "Al reiniciar el router funciona un tiempo"},
+      {"valor": "igual", "etiqueta": "Sí, y sigue igual", "hecho": "Reiniciar el router no cambia nada"},
+      {"valor": "no-probado", "etiqueta": "No lo he probado", "hecho": "No se ha reiniciado el router"}
+    ],
+    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", "roja-fija", "apagada", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "ping-exterior": ["no-responde", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
+  },
+  {
+    "variable": "vpn",
+    "texto": "¿Usa ese dispositivo una VPN, un proxy o un antivirus con cortafuegos?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí", "hecho": "El dispositivo usa VPN, proxy o cortafuegos"},
+      {"valor": "no", "etiqueta": "No", "hecho": "El dispositivo no usa VPN, proxy ni cortafuegos"}
+    ],
+    "mostrar_si": [
+      {"alcance": ["un-dispositivo"], "problema": ["sin-conexion", "lenta"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]},
+      {"alcance": ["una-web"], "web-con-datos": ["si", null]}
+    ]
+  },
+  {
+    "variable": "cambio-reciente",
+    "texto": "¿Ha cambiado algo justo antes de que empezara a fallar?",
+    "ayuda": "",
+    "opciones": [
+      {"valor": "clave", "etiqueta": "Se cambió la contraseña del wifi", "hecho": "Se cambió la contraseña del wifi"},
+      {"valor": "actualizacion", "etiqueta": "Se actualizó el dispositivo", "hecho": "El dispositivo se actualizó hace poco"},
+      {"valor": "nada", "etiqueta": "Nada que yo sepa", "hecho": "No ha cambiado nada"}
+    ],
+    "mostrar_si": [
+      {"alcance": ["un-dispositivo"], "wifi-dispositivo": ["si", null]},
+      {"acceso-wifi": ["clave-rechazada"]}
+    ]
+  },
+  {
+    "variable": "duracion",
+    "texto": "Contando solo de 8 de la mañana a 10 de la noche, ¿cuánto tiempo llevas sin Internet?",
+    "ayuda": "Suma todos los cortes de este mes.",
+    "opciones": [
+      {"valor": "menos-6h", "etiqueta": "6 horas o menos", "hecho": "Menos de 6 horas sin servicio"},
+      {"valor": "mas-6h", "etiqueta": "Más de 6 horas", "hecho": "Más de 6 horas sin servicio"}
+    ],
+    "mostrar_si": [
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "luz-internet": ["roja-parpadea", "roja-fija", "apagada"]},
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "incidencia-zona": ["si"]},
+      {"problema": ["sin-conexion"], "alcance": ["todos", null], "ping-router": ["responde", null], "ping-exterior": ["no-responde"]}
+    ]
+  }
+]

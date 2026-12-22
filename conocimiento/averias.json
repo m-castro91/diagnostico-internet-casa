@@ -1,0 +1,127 @@
+{
+  "router-sin-corriente": {
+    "titulo": "El router no recibe corriente", "tramo": "router", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "No tiene ninguna luz encendida, así que ni siquiera ha arrancado.",
+    "que_hacer": ["Comprueba que está enchufado y con el interruptor encendido.", "Prueba en otro enchufe, sin regleta.", "Si sigue sin luces, el cargador o el router están estropeados: pide otro a tu operador."]
+  },
+  "router-bloqueado": {
+    "titulo": "El router se ha bloqueado", "tramo": "router", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Está encendido, pero ha dejado de atender a los dispositivos. Suele arreglarse al reiniciarlo.",
+    "que_hacer": ["Apágalo, espera 30 segundos y enciéndelo.", "Espera unos minutos hasta que la luz de Internet se quede fija.", "Si se bloquea a menudo, pide a tu operador que lo revise o lo cambie."]
+  },
+  "router-averiado": {
+    "titulo": "El router está averiado", "tramo": "router", "resuelve": "operador", "esfuerzo": 3,
+    "descripcion": "No responde ni después de reiniciarlo.",
+    "que_hacer": ["Restablece los valores de fábrica: mantén pulsado el botón «reset» 10 segundos. Perderás la configuración que hayas cambiado.", "Si sigue sin responder, pide a tu operador que lo cambie."]
+  },
+  "dhcp": {
+    "titulo": "El router no reparte direcciones IP", "tramo": "router", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "Cada dispositivo necesita una dirección para entrar en la red. El servicio del router que las reparte (DHCP) no responde.",
+    "que_hacer": ["Reinicia el router y vuelve a conectarte.", "En Windows, ejecuta «ipconfig /release» y después «ipconfig /renew».", "Entra en la configuración del router y comprueba que el servidor DHCP está activado."]
+  },
+  "fallo-registro": {
+    "titulo": "El router no consigue registrarse en la red del operador", "tramo": "router", "resuelve": "operador", "esfuerzo": 2,
+    "descripcion": "Recibe señal, pero la red de tu compañía no le da paso.",
+    "que_hacer": ["Reinicia el router.", "Si la luz sigue roja, restablece los valores de fábrica: mantén pulsado el botón «reset» 10 segundos.", "Si no se arregla, llama a tu operador."]
+  },
+  "fibra-danada": {
+    "titulo": "La fibra está desconectada o dañada", "tramo": "acceso", "resuelve": "operador", "esfuerzo": 2,
+    "descripcion": "Al router no le llega bien la señal de fibra. Puede ser el cable de casa o un tramo de la calle.",
+    "que_hacer": ["Comprueba que el cable de fibra encaja bien en el router y en la roseta de la pared, sin dobleces. No mires la punta del cable: la luz no se ve y puede dañar los ojos.", "Reinicia el router.", "Si la luz sigue roja, pide un técnico a tu operador."]
+  },
+  "incidencia-operador": {
+    "titulo": "Hay una avería general de tu operador", "tramo": "acceso", "resuelve": "operador", "esfuerzo": 1,
+    "descripcion": "El fallo afecta a la zona, no a tu casa. No hace falta que toques nada.",
+    "que_hacer": ["Consulta en la web o la app de tu operador cuándo prevén arreglarlo.", "Mientras tanto, comparte los datos del móvil si lo necesitas."]
+  },
+  "averia-linea": {
+    "titulo": "Hay una avería en tu línea", "tramo": "acceso", "resuelve": "operador", "esfuerzo": 2,
+    "descripcion": "Tu router funciona, pero la conexión que le llega falla y no hay ninguna avería general publicada.",
+    "que_hacer": ["Reinicia el router una vez, por descartar.", "Si sigue igual, llama a tu operador y da parte: puede que aún no lo sepan."]
+  },
+  "congestion-operador": {
+    "titulo": "La red de tu operador se satura en hora punta", "tramo": "acceso", "resuelve": "operador", "esfuerzo": 2,
+    "descripcion": "Por la noche se conecta mucha gente a la vez y la velocidad baja para todos.",
+    "que_hacer": ["Repite el test de velocidad por cable a varias horas y guarda los resultados.", "Reclama a tu operador con esos datos.", "Deja las descargas grandes para la madrugada."]
+  },
+  "servidor-dns": {
+    "titulo": "Falla el servidor DNS", "tramo": "dns", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "Hay conexión, pero no se traducen los nombres de las webs a sus direcciones.",
+    "que_hacer": ["En Windows, ejecuta «ipconfig /flushdns» y vuelve a probar.", "Cambia el servidor DNS a 1.1.1.1 o 8.8.8.8, en el router o en el dispositivo.", "Si con esos funciona, el fallo era del DNS de tu operador."]
+  },
+  "wifi-apagado": {
+    "titulo": "El wifi del router está desactivado", "tramo": "wifi", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "El router funciona, pero no emite la red inalámbrica.",
+    "que_hacer": ["Mira la luz «WiFi» del router. Si está apagada, mantén pulsado unos segundos el botón «WiFi» o «WPS».", "Si no vuelve, conéctate por cable, entra en la configuración del router y activa la red inalámbrica.", "Comprueba también que la red no está oculta."]
+  },
+  "clave-wifi": {
+    "titulo": "La contraseña del wifi no es la correcta", "tramo": "wifi", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "El dispositivo usa una clave antigua o mal escrita.",
+    "que_hacer": ["En el dispositivo, olvida la red y vuelve a escribir la contraseña.", "Si no la recuerdas, mírala en la etiqueta del router o en su configuración."]
+  },
+  "cobertura": {
+    "titulo": "Falta cobertura wifi", "tramo": "wifi", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "La señal llega débil: cada pared la reduce, sobre todo las de ladrillo.",
+    "que_hacer": ["Coloca el router en alto, en el centro de la casa y lejos de radiadores, espejos y peceras.", "Lejos del router usa la red de 2,4 GHz: llega más, aunque corre menos.", "Si no basta, instala un sistema mallado (mesh). Un repetidor es más barato, pero reduce la velocidad."]
+  },
+  "interferencias": {
+    "titulo": "El wifi tiene interferencias", "tramo": "wifi", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "Otros aparatos o las redes de los vecinos usan las mismas frecuencias.",
+    "que_hacer": ["Aleja el router del microondas, el vigilabebés y el teléfono inalámbrico.", "Conéctate a la red de 5 GHz.", "Cambia el canal del wifi en la configuración del router."]
+  },
+  "enlace-100": {
+    "titulo": "El cable o la tarjeta de red limitan la velocidad a 100 Mbps", "tramo": "cableado", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "La línea da más, pero el ordenador y el router se conectan entre sí a 100 Mbps.",
+    "que_hacer": ["Cambia el cable por uno de categoría 5e o 6.", "Prueba en otro puerto del router.", "Comprueba que la tarjeta de red del ordenador es de 1 Gbps."]
+  },
+  "cable-red": {
+    "titulo": "El cable de red o el puerto fallan", "tramo": "cableado", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Solo falla el equipo que va por cable; el resto funciona.",
+    "que_hacer": ["Prueba con otro cable.", "Prueba en otro puerto del router.", "Si con otro cable y otro puerto sigue igual, revisa la tarjeta de red del equipo."]
+  },
+  "adaptador-desactivado": {
+    "titulo": "El dispositivo tiene el wifi apagado o el modo avión activado", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "La red funciona, pero el dispositivo no está buscando ninguna.",
+    "que_hacer": ["Activa el wifi y desactiva el modo avión.", "Si no puedes activarlo, reinicia el dispositivo."]
+  },
+  "controlador-red": {
+    "titulo": "Falla el controlador de red del dispositivo", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 3,
+    "descripcion": "Dejó de funcionar tras una actualización: el programa que maneja la tarjeta de red puede haberse estropeado.",
+    "que_hacer": ["Reinicia el dispositivo.", "En Windows, abre el Administrador de dispositivos, desinstala el adaptador de red y reinicia: Windows lo vuelve a instalar.", "Si no se arregla, descarga el controlador de la web del fabricante."]
+  },
+  "banda-incompatible": {
+    "titulo": "El dispositivo no admite la banda de tu wifi", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "Los demás ven la red y este no. Suele pasar con aparatos que solo admiten 2,4 GHz.",
+    "que_hacer": ["Activa en el router la red de 2,4 GHz, con un nombre distinto a la de 5 GHz.", "Mira en las características del dispositivo qué bandas admite."]
+  },
+  "reloj": {
+    "titulo": "El dispositivo tiene mal la fecha o la hora", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Las webs seguras tienen un certificado con fechas. Si el reloj está mal, el navegador cree que ha caducado.",
+    "que_hacer": ["Pon la fecha y la hora en automático.", "Cierra el navegador y vuelve a abrirlo."]
+  },
+  "vpn-cortafuegos": {
+    "titulo": "Una VPN, un proxy o un cortafuegos bloquea la conexión", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Estos programas se interponen entre el dispositivo e Internet.",
+    "que_hacer": ["Desconecta la VPN o el proxy y prueba.", "Desactiva un momento el cortafuegos del antivirus, prueba y vuelve a activarlo.", "Si era eso, añade una excepción o cambia de servidor VPN."]
+  },
+  "equipo-cargado": {
+    "titulo": "El dispositivo está sobrecargado", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Los demás van bien. Este puede tener demasiados programas abiertos o descargas en segundo plano.",
+    "que_hacer": ["Reinícialo y cierra lo que no uses.", "Busca descargas, copias en la nube o actualizaciones en marcha.", "Actualiza el sistema y pasa el antivirus."]
+  },
+  "ahorro-energia": {
+    "titulo": "El ahorro de energía apaga la tarjeta de red", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 2,
+    "descripcion": "Para gastar menos batería, el dispositivo desconecta el wifi cada cierto tiempo.",
+    "que_hacer": ["En Windows, abre las propiedades del adaptador de red en el Administrador de dispositivos y desmarca «Permitir que el equipo apague este dispositivo».", "En el móvil, desactiva el ahorro de batería y prueba."]
+  },
+  "web-caida": {
+    "titulo": "La web o la aplicación está caída", "tramo": "servicio-externo", "resuelve": "tercero", "esfuerzo": 1,
+    "descripcion": "Tu conexión funciona. El fallo está en los servidores de ese servicio.",
+    "que_hacer": ["Búscala en Downdetector para ver si le pasa a más gente.", "Espera y vuelve a probar más tarde.", "No reinicies el router: no servirá de nada."]
+  },
+  "saturacion-casa": {
+    "titulo": "Se usa demasiado la conexión a la vez", "tramo": "uso-interno", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Las descargas y el vídeo ocupan toda la línea y el resto se queda sin sitio.",
+    "que_hacer": ["Pausa las descargas y las copias en la nube mientras trabajas o juegas.", "Desconecta los dispositivos que no uses.", "Si pasa a diario, contrata más velocidad."]
+  }
+}
