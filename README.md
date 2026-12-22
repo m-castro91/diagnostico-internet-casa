@@ -7,11 +7,22 @@ Autor: Manuel Castro López.
 
 ## Cómo se ejecuta
 
-Necesita Python 3.11 o posterior.
+Necesita Python 3.11 o posterior. Descarga el proyecto y abre una terminal en su carpeta.
+
+En Mac y Linux:
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+En Windows, desde el símbolo del sistema:
+
+```bat
 python -m venv .venv
-source .venv/bin/activate        # en Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -47,10 +58,14 @@ Cada regla tiene un factor de certeza entre -1 y 1 y cita la fuente de la que sa
 
 ## Validación
 
+Con el entorno activado:
+
 ```bash
-python -m validacion.validar     # informe completo en validacion/resultados.md
-pytest                           # pruebas automáticas
+python -m validacion.validar
+pytest
 ```
+
+El primer comando resuelve todos los casos y escribe el informe en `validacion/resultados.md`. El segundo pasa las pruebas automáticas.
 
 Acierta los 53 casos diseñados y los 8 casos reales recogidos en foros. Los detalles están en [`validacion/resultados.md`](validacion/resultados.md).
 
