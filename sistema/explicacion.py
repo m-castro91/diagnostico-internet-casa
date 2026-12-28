@@ -90,13 +90,18 @@ def alternativas(resultado, minimo=0.2, maximo=3):
     return otras[:maximo]
 
 
+# Pasos que sobran cuando el usuario ya ha contado que los ha probado.
+YA_PROBADO = {
+    ("reinicio", "igual"): ("Reinicia el router",),
+    ("vpn", "solo-con-ella"): ("Desconecta la VPN", "Desactiva un momento el cortafuegos"),
+}
+
+
 def que_hacer(resultado, respuestas):
-    """Pasos para arreglarlo. Si ya se ha reiniciado el router sin éxito, no lo repite."""
+    """Pasos para arreglarlo, sin repetir los que el usuario ya ha probado."""
     catalogo = AVERIAS if resultado.tipo == "averia" else TRAMOS
-    pasos = catalogo[resultado.nombre]["que_hacer"]
-    if respuestas.get("reinicio") == "igual":
-        pasos = [p for p in pasos if not p.startswith("Reinicia el router")]
-    return pasos
+    sobran = tuple(p for hecho, pasos in YA_PROBADO.items() if hecho in respuestas.items() for p in pasos)
+    return [p for p in catalogo[resultado.nombre]["que_hacer"] if not p.startswith(sobran)]
 
 
 def explicar(resultado):
