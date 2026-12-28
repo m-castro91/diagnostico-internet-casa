@@ -208,6 +208,7 @@
    "luz-internet": "correcta",
    "incidencia-zona": "no",
    "cable": "falla",
+   "luces-corte": "no",
    "momento": "siempre",
    "reinicio": "igual"
   },
@@ -435,6 +436,8 @@
    "wifi-dispositivo": "si",
    "wifi-visible": "si",
    "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
    "error-navegador": "otro",
    "vpn": "no",
    "cambio-reciente": "actualizacion"
@@ -472,6 +475,8 @@
    "wifi-dispositivo": "si",
    "wifi-visible": "si",
    "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
    "error-navegador": "certificado",
    "vpn": "no",
    "cambio-reciente": "nada"
@@ -492,6 +497,8 @@
    "wifi-dispositivo": "si",
    "wifi-visible": "si",
    "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
    "error-navegador": "otro",
    "vpn": "si",
    "cambio-reciente": "nada"
@@ -608,6 +615,8 @@
    "wifi-dispositivo": "si",
    "wifi-visible": "si",
    "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
    "error-navegador": "servidor-no-encontrado",
    "vpn": "no",
    "cambio-reciente": "nada"
@@ -615,6 +624,134 @@
   "espera": {
    "tipo": "averia",
    "nombre": "servidor-dns"
+  }
+ },
+ {
+  "id": "T36",
+  "grupo": "tipico",
+  "descripcion": "El router se reinicia solo cada vez que se corta",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "luces-corte": "si"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-inestable"
+  }
+ },
+ {
+  "id": "T37",
+  "grupo": "tipico",
+  "descripcion": "Un portátil entra en el wifi, pero no llega al router",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "no-responde",
+   "vpn": "no",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "config-ip"
+  }
+ },
+ {
+  "id": "T38",
+  "grupo": "tipico",
+  "descripcion": "Un móvil no consigue dirección IP y los demás sí",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "direccion-ip": "autoasignada",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "dhcp"
+  }
+ },
+ {
+  "id": "T39",
+  "grupo": "tipico",
+  "descripcion": "Un portátil solo navega si desconecta la VPN",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "error-navegador": "otro",
+   "vpn": "solo-con-ella",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "vpn-cortafuegos"
+  }
+ },
+ {
+  "id": "T40",
+  "grupo": "tipico",
+  "descripcion": "Se corta con la luz de Internet apagada y reiniciar no ayuda",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "apagada",
+   "incidencia-zona": "no",
+   "luces-corte": "no",
+   "reinicio": "igual"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "averia-linea"
+  }
+ },
+ {
+  "id": "T41",
+  "grupo": "tipico",
+  "descripcion": "Lento por wifi, con muchas redes de vecinos",
+  "respuestas": {
+   "problema": "lenta",
+   "alcance": "todos",
+   "velocidad-cable": "contratada",
+   "mejora-cerca": "no",
+   "interferencias": "si",
+   "momento": "siempre"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "interferencias"
+  }
+ },
+ {
+  "id": "T42",
+  "grupo": "tipico",
+  "descripcion": "Solo se corta el ordenador que va por cable",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "un-dispositivo",
+   "conexion": "cable",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "cable-red"
   }
  },
  {
@@ -682,6 +819,8 @@
    "wifi-dispositivo": null,
    "wifi-visible": null,
    "acceso-wifi": null,
+   "direccion-ip": null,
+   "ping-router": null,
    "error-navegador": null,
    "vpn": null,
    "cambio-reciente": null
@@ -920,6 +1059,7 @@
    "luz-internet": "correcta",
    "incidencia-zona": "no",
    "cable": "falla",
+   "luces-corte": "no",
    "momento": "siempre",
    "reinicio": "mejora"
   },
@@ -941,6 +1081,83 @@
   "espera": {
    "tipo": "averia",
    "nombre": "fibra-danada"
+  }
+ },
+ {
+  "id": "X11",
+  "grupo": "extremo",
+  "descripcion": "La luz de Internet se apaga, pero es el router el que se reinicia",
+  "respuestas": {
+   "problema": "cortes",
+   "alcance": "todos",
+   "luz-internet": "apagada",
+   "incidencia-zona": "no",
+   "luces-corte": "si"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-inestable"
+  }
+ },
+ {
+  "id": "X12",
+  "grupo": "extremo",
+  "descripcion": "Incidencia en la zona con la luz de Internet apagada",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "apagada",
+   "incidencia-zona": "si",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "incidencia-operador"
+  }
+ },
+ {
+  "id": "X13",
+  "grupo": "extremo",
+  "descripcion": "El navegador se queja del certificado, pero sin la VPN funciona",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "un-dispositivo",
+   "conexion": "wifi",
+   "wifi-dispositivo": "si",
+   "wifi-visible": "si",
+   "acceso-wifi": "conecta",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "error-navegador": "certificado",
+   "vpn": "solo-con-ella",
+   "cambio-reciente": "nada"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "vpn-cortafuegos"
+  }
+ },
+ {
+  "id": "X14",
+  "grupo": "extremo",
+  "descripcion": "El router contesta, Internet no, y al reiniciar vuelve un rato",
+  "respuestas": {
+   "problema": "sin-conexion",
+   "alcance": "todos",
+   "router-encendido": "si",
+   "luz-internet": "correcta",
+   "incidencia-zona": "no",
+   "cable": "falla",
+   "direccion-ip": "valida",
+   "ping-router": "responde",
+   "ping-exterior": "no-responde",
+   "reinicio": "mejora",
+   "duracion": "menos-6h"
+  },
+  "espera": {
+   "tipo": "averia",
+   "nombre": "router-bloqueado"
   }
  }
 ]
