@@ -33,7 +33,7 @@ Se abre en el navegador, en `http://localhost:8501`. En la barra lateral hay och
 
 ```
 respuestas del usuario  ->  tramo que falla  ->  avería concreta  ->  qué hacer y por qué
-   (23 preguntas)            (8 tramos)          (25 averías)
+   (24 preguntas)            (8 tramos)          (27 averías)
 ```
 
 1. Las reglas `L` y `N` localizan en qué tramo de la conexión está el fallo o lo descartan.
@@ -41,14 +41,14 @@ respuestas del usuario  ->  tramo que falla  ->  avería concreta  ->  qué hace
 3. Las reglas `C` combinan las evidencias, resuelven los empates y eligen la conclusión.
 4. Las reglas `K` avisan de respuestas que se contradicen y las `E` añaden consejos.
 
-Cada regla tiene un factor de certeza entre -1 y 1 y cita la fuente de la que sale. El motor es CLIPS, con encadenamiento hacia delante.
+Cada regla tiene un factor de certeza entre -1 y 1 y cita la fuente de la que sale: documentación pública o una entrevista a un jefe de sistemas. El motor es CLIPS, con encadenamiento hacia delante.
 
 ## Archivos
 
 | Ruta | Contenido |
 |---|---|
 | `app.py` | Interfaz en Streamlit |
-| `conocimiento/*.clp` | Plantillas y 81 reglas en CLIPS |
+| `conocimiento/*.clp` | Plantillas y 90 reglas en CLIPS |
 | `conocimiento/*.json` | Preguntas, averías, tramos, consejos y fuentes |
 | `sistema/motor.py` | Ejecuta CLIPS y lee su traza |
 | `sistema/explicacion.py` | Módulo de explicación |
@@ -67,22 +67,22 @@ pytest
 
 El primer comando resuelve todos los casos y escribe el informe en `validacion/resultados.md`. El segundo pasa las pruebas automáticas.
 
-Acierta los 53 casos diseñados y los 8 casos reales recogidos en foros. Los detalles están en [`validacion/resultados.md`](validacion/resultados.md).
+Acierta los 64 casos diseñados y los 8 casos reales recogidos en foros. En los 12 síntomas de la entrevista, coincidía con el experto en 9 antes de hablar con él y en todos después de ajustar las reglas. Los detalles están en [`validacion/resultados.md`](validacion/resultados.md).
 
 ## Cómo añadir una regla
 
 Escríbela en `conocimiento/reglas_localizacion.clp` o `reglas_averias.clp`:
 
 ```clips
-(defrule L06 "Si la luz de Internet parpadea en rojo, la señal de fibra no llega bien. [F1]"
+(defrule L06 "Si la luz de Internet parpadea en rojo, la señal de fibra no llega bien. [F1, EXP]"
   (declare (salience 100))
   (respuesta (variable luz-internet) (valor roja-parpadea) (fc ?a))
   =>
   (assert (tramo (nombre acceso) (fc (fc-regla 0.95 ?a)) (reglas L06))))
 ```
 
-El texto entre comillas es el que se muestra al usuario, y el código entre corchetes, la fuente (`conocimiento/fuentes.json`). No hay que tocar el código de Python. Después, ejecuta `pytest`.
+El texto entre comillas es el que se muestra al usuario, y los códigos entre corchetes, las fuentes (`conocimiento/fuentes.json`). No hay que tocar el código de Python. Después, ejecuta `pytest`.
 
 ## Límites
 
-El sistema se basa en documentación pública, sobre todo de conexiones de fibra en España. No mide nada por su cuenta: depende de lo que responda el usuario.
+El sistema se basa en documentación pública, sobre todo de conexiones de fibra en España, y en un solo experto. No mide nada por su cuenta: depende de lo que responda el usuario.
