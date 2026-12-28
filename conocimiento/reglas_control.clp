@@ -53,7 +53,7 @@
   =>
   (assert (certeza-maxima ?x)))
 
-(defrule C04 "Elige la avería más probable; si varias empatan, la más fácil de comprobar. [F12]"
+(defrule C04 "Elige la avería más probable; si varias empatan, la más fácil de comprobar. [F12, EXP]"
   (declare (salience 20))
   (certeza-maxima ?max)
   (averia (nombre ?n) (fc ?x&:(>= ?x (- ?max ?*margen*))))
@@ -82,7 +82,7 @@
 
 ;;; --- Consejos según la conclusión --------------------------------------------
 
-(defrule E01 "Si lo tiene que arreglar el operador, conviene llamarle con los datos preparados. [F2]"
+(defrule E01 "Si lo tiene que arreglar el operador, conviene llamarle con los datos preparados. [F2, EXP]"
   (declare (salience 0))
   (conclusion (tipo averia) (nombre ?n))
   (ficha (averia ?n) (resuelve operador))

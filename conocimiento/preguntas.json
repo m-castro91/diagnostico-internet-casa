@@ -74,6 +74,16 @@
     "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
   },
   {
+    "variable": "luces-corte",
+    "texto": "Cuando se corta, ¿se apagan y se vuelven a encender solas las luces del router?",
+    "ayuda": "Si pasa, es que el router se está reiniciando solo.",
+    "opciones": [
+      {"valor": "si", "etiqueta": "Sí, se reinicia solo", "hecho": "El router se reinicia solo cuando se corta"},
+      {"valor": "no", "etiqueta": "No, siguen encendidas", "hecho": "El router sigue encendido durante los cortes"}
+    ],
+    "mostrar_si": [{"problema": ["cortes"], "alcance": ["todos", null], "luz-internet": ["correcta", "apagada", null], "incidencia-zona": ["no", null], "cable": ["falla", null]}]
+  },
+  {
     "variable": "velocidad-cable",
     "texto": "En un test de velocidad con un ordenador conectado por cable, ¿qué sale?",
     "ayuda": "Compáralo con la velocidad de tu contrato. Cierra antes las descargas.",
@@ -113,7 +123,7 @@
   {
     "variable": "acceso-wifi",
     "texto": "Al conectarte a tu wifi, ¿acepta la contraseña?",
-    "ayuda": "",
+    "ayuda": "Que ponga «conectado» solo significa que llega al router, no que haya Internet.",
     "opciones": [
       {"valor": "conecta", "etiqueta": "Sí, se conecta", "hecho": "El dispositivo se conecta al wifi"},
       {"valor": "clave-rechazada", "etiqueta": "No, dice que la contraseña es incorrecta", "hecho": "El wifi rechaza la contraseña"}
@@ -131,17 +141,17 @@
       {"valor": "valida", "etiqueta": "Empieza por 192.168, 10 o 172", "hecho": "El dispositivo tiene una dirección IP válida"},
       {"valor": "autoasignada", "etiqueta": "Empieza por 169.254 o se queda en «Obteniendo dirección IP»", "hecho": "El dispositivo no consigue una dirección IP"}
     ],
-    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}, {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "conexion": ["wifi", null], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
   },
   {
     "variable": "ping-router",
     "texto": "Si haces ping al router, ¿responde?",
-    "ayuda": "En el símbolo del sistema o la terminal, escribe «ping 192.168.1.1» (o la puerta de enlace que salga en «ipconfig»).",
+    "ayuda": "En el símbolo del sistema o la terminal, escribe «ping 192.168.1.1» (o la puerta de enlace que salga en «ipconfig»). Algunos routers no contestan aunque funcionen: si puedes abrir su página de configuración, responde que sí.",
     "opciones": [
       {"valor": "responde", "etiqueta": "Sí, responde", "hecho": "El router responde al ping"},
       {"valor": "no-responde", "etiqueta": "No responde", "hecho": "El router no responde al ping"}
     ],
-    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]}]
+    "mostrar_si": [{"problema": ["sin-conexion"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]}, {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "conexion": ["wifi", null], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]}]
   },
   {
     "variable": "ping-exterior",
@@ -174,7 +184,7 @@
     ],
     "mostrar_si": [
       {"problema": ["sin-conexion"], "alcance": ["todos", null], "ping-exterior": ["responde"]},
-      {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}
+      {"problema": ["sin-conexion"], "alcance": ["un-dispositivo"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null], "ping-router": ["responde", null]}
     ]
   },
   {
@@ -185,7 +195,7 @@
       {"valor": "si", "etiqueta": "Sí, mejora mucho", "hecho": "Mejora cerca del router"},
       {"valor": "no", "etiqueta": "No, va igual de mal", "hecho": "No mejora cerca del router"}
     ],
-    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "luces-corte": ["no", null]}]
   },
   {
     "variable": "interferencias",
@@ -195,7 +205,7 @@
       {"valor": "si", "etiqueta": "Sí", "hecho": "Hay aparatos o redes que interfieren"},
       {"valor": "no", "etiqueta": "No", "hecho": "No hay interferencias a la vista"}
     ],
-    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", "un-dispositivo", null], "conexion": ["wifi", null], "cable": ["funciona", null], "velocidad-cable": ["contratada", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "luces-corte": ["no", null]}]
   },
   {
     "variable": "momento",
@@ -206,7 +216,7 @@
       {"valor": "noche", "etiqueta": "Sobre todo por la noche", "hecho": "Pasa sobre todo por la noche"},
       {"valor": "uso", "etiqueta": "Cuando alguien descarga, juega o ve vídeo", "hecho": "Pasa cuando alguien usa mucho la conexión"}
     ],
-    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", null], "velocidad-cable": ["contratada", "baja", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null]}]
+    "mostrar_si": [{"problema": ["lenta", "cortes"], "alcance": ["todos", null], "velocidad-cable": ["contratada", "baja", null], "luz-internet": ["correcta", null], "incidencia-zona": ["no", null], "luces-corte": ["no", null]}]
   },
   {
     "variable": "reinicio",
@@ -217,18 +227,19 @@
       {"valor": "igual", "etiqueta": "Sí, y sigue igual", "hecho": "Reiniciar el router no cambia nada"},
       {"valor": "no-probado", "etiqueta": "No lo he probado", "hecho": "No se ha reiniciado el router"}
     ],
-    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", "roja-fija", "apagada", null], "incidencia-zona": ["no", null], "cable": ["falla", null], "ping-exterior": ["no-responde", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
+    "mostrar_si": [{"problema": ["sin-conexion", "cortes"], "alcance": ["todos", null], "router-encendido": ["si", null], "luz-internet": ["correcta", "roja-fija", "apagada", null], "incidencia-zona": ["no", null], "luces-corte": ["no", null], "cable": ["falla", null], "ping-exterior": ["no-responde", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]}]
   },
   {
     "variable": "vpn",
     "texto": "¿Usa ese dispositivo una VPN, un proxy o un antivirus con cortafuegos?",
-    "ayuda": "",
+    "ayuda": "La mejor prueba es desconectarla un momento y ver si cambia algo.",
     "opciones": [
-      {"valor": "si", "etiqueta": "Sí", "hecho": "El dispositivo usa VPN, proxy o cortafuegos"},
-      {"valor": "no", "etiqueta": "No", "hecho": "El dispositivo no usa VPN, proxy ni cortafuegos"}
+      {"valor": "solo-con-ella", "etiqueta": "Sí, y al desconectarla funciona", "hecho": "Sin la VPN, el proxy o el cortafuegos funciona"},
+      {"valor": "si", "etiqueta": "Sí, pero no he probado a desconectarla", "hecho": "El dispositivo usa VPN, proxy o cortafuegos"},
+      {"valor": "no", "etiqueta": "No, o sin ella falla igual", "hecho": "La VPN, el proxy o el cortafuegos no influyen"}
     ],
     "mostrar_si": [
-      {"alcance": ["un-dispositivo"], "problema": ["sin-conexion", "lenta"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null]},
+      {"alcance": ["un-dispositivo"], "problema": ["sin-conexion", "lenta"], "wifi-dispositivo": ["si", null], "wifi-visible": ["si", null], "acceso-wifi": ["conecta", null], "direccion-ip": ["valida", null]},
       {"alcance": ["una-web"], "web-con-datos": ["si", null]}
     ]
   },

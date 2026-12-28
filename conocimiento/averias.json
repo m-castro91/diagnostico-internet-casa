@@ -2,7 +2,7 @@
   "router-sin-corriente": {
     "titulo": "El router no recibe corriente", "tramo": "router", "resuelve": "usuario", "esfuerzo": 1,
     "descripcion": "No tiene ninguna luz encendida, así que ni siquiera ha arrancado.",
-    "que_hacer": ["Comprueba que está enchufado y con el interruptor encendido.", "Prueba en otro enchufe, sin regleta.", "Si sigue sin luces, el cargador o el router están estropeados: pide otro a tu operador."]
+    "que_hacer": ["Comprueba que está enchufado y con el interruptor encendido.", "Prueba en otro enchufe, sin regleta. Asegúrate con otro aparato de que tiene corriente.", "Si puedes, prueba con otro cargador compatible antes de dar el router por averiado.", "Si sigue sin luces, pide a tu operador que cambie el cargador o el router."]
   },
   "router-bloqueado": {
     "titulo": "El router se ha bloqueado", "tramo": "router", "resuelve": "usuario", "esfuerzo": 1,
@@ -14,10 +14,15 @@
     "descripcion": "No responde ni después de reiniciarlo.",
     "que_hacer": ["Restablece los valores de fábrica: mantén pulsado el botón «reset» 10 segundos. Perderás la configuración que hayas cambiado.", "Si sigue sin responder, pide a tu operador que lo cambie."]
   },
+  "router-inestable": {
+    "titulo": "El router se reinicia solo", "tramo": "router", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Cada vez que arranca, la casa se queda unos minutos sin Internet. Suele ser porque le falla la alimentación o se calienta demasiado.",
+    "que_hacer": ["Enchúfalo directamente a la pared, sin regleta, y comprueba que el conector no baila.", "Ponlo en un sitio ventilado y sin nada encima.", "Si se sigue reiniciando, pide a tu operador que cambie el cargador o el router."]
+  },
   "dhcp": {
     "titulo": "El router no reparte direcciones IP", "tramo": "router", "resuelve": "usuario", "esfuerzo": 2,
-    "descripcion": "Cada dispositivo necesita una dirección para entrar en la red. El servicio del router que las reparte (DHCP) no responde.",
-    "que_hacer": ["Reinicia el router y vuelve a conectarte.", "En Windows, ejecuta «ipconfig /release» y después «ipconfig /renew».", "Entra en la configuración del router y comprueba que el servidor DHCP está activado."]
+    "descripcion": "Cada dispositivo necesita una dirección para entrar en la red. El servicio del router que las reparte (DHCP) no responde o se ha quedado sin direcciones libres.",
+    "que_hacer": ["Reinicia el router y vuelve a conectarte.", "Comprueba que el dispositivo pide la dirección IP en automático. En Windows, ejecuta «ipconfig /release» y después «ipconfig /renew».", "Entra en la configuración del router y comprueba que el servidor DHCP está activado y que le quedan direcciones libres."]
   },
   "fallo-registro": {
     "titulo": "El router no consigue registrarse en la red del operador", "tramo": "router", "resuelve": "operador", "esfuerzo": 2,
@@ -85,14 +90,19 @@
     "que_hacer": ["Activa el wifi y desactiva el modo avión.", "Si no puedes activarlo, reinicia el dispositivo."]
   },
   "controlador-red": {
-    "titulo": "Falla el controlador de red del dispositivo", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 3,
-    "descripcion": "Dejó de funcionar tras una actualización: el programa que maneja la tarjeta de red puede haberse estropeado.",
-    "que_hacer": ["Reinicia el dispositivo.", "En Windows, abre el Administrador de dispositivos, desinstala el adaptador de red y reinicia: Windows lo vuelve a instalar.", "Si no se arregla, descarga el controlador de la web del fabricante."]
+    "titulo": "Falla la tarjeta de red del dispositivo o su controlador", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 3,
+    "descripcion": "La tarjeta de red, o el programa que la maneja, no funciona bien. Es típico después de una actualización.",
+    "que_hacer": ["Mira si el dispositivo ve otras redes wifi. Si no ve ninguna, el fallo es suyo.", "Reinicia el dispositivo.", "En Windows, abre el Administrador de dispositivos, desinstala el adaptador de red y reinicia: Windows lo vuelve a instalar.", "Si no se arregla, descarga el controlador de la web del fabricante."]
   },
   "banda-incompatible": {
     "titulo": "El dispositivo no admite la banda de tu wifi", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 2,
     "descripcion": "Los demás ven la red y este no. Suele pasar con aparatos que solo admiten 2,4 GHz.",
     "que_hacer": ["Activa en el router la red de 2,4 GHz, con un nombre distinto a la de 5 GHz.", "Mira en las características del dispositivo qué bandas admite."]
+  },
+  "config-ip": {
+    "titulo": "La configuración de red del dispositivo no es correcta", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
+    "descripcion": "Se conecta al wifi, pero no consigue comunicarse con el router. Suele tener mal la máscara o la puerta de enlace, o la red lo mantiene aislado.",
+    "que_hacer": ["Pon la dirección IP y el DNS en automático.", "Olvida la red wifi y vuelve a conectarte.", "Si está en la red de invitados, pásalo a la principal: algunas aíslan los dispositivos.", "Desactiva un momento el cortafuegos, prueba y vuelve a activarlo."]
   },
   "reloj": {
     "titulo": "El dispositivo tiene mal la fecha o la hora", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
@@ -102,7 +112,7 @@
   "vpn-cortafuegos": {
     "titulo": "Una VPN, un proxy o un cortafuegos bloquea la conexión", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
     "descripcion": "Estos programas se interponen entre el dispositivo e Internet.",
-    "que_hacer": ["Desconecta la VPN o el proxy y prueba.", "Desactiva un momento el cortafuegos del antivirus, prueba y vuelve a activarlo.", "Si era eso, añade una excepción o cambia de servidor VPN."]
+    "que_hacer": ["Desconecta la VPN o el proxy y prueba.", "Desactiva un momento el cortafuegos del antivirus, prueba y vuelve a activarlo.", "Si es por uno de ellos, añade una excepción o cambia de servidor VPN.", "Si es la VPN del trabajo, pregunta a quien la administra: puede bloquearlo a propósito."]
   },
   "equipo-cargado": {
     "titulo": "El dispositivo está sobrecargado", "tramo": "dispositivo", "resuelve": "usuario", "esfuerzo": 1,
@@ -117,7 +127,7 @@
   "web-caida": {
     "titulo": "La web o la aplicación está caída", "tramo": "servicio-externo", "resuelve": "tercero", "esfuerzo": 1,
     "descripcion": "Tu conexión funciona. El fallo está en los servidores de ese servicio.",
-    "que_hacer": ["Búscala en Downdetector para ver si le pasa a más gente.", "Espera y vuelve a probar más tarde.", "No reinicies el router: no servirá de nada."]
+    "que_hacer": ["Pruébala en otro navegador, por si es un problema de caché.", "Búscala en Downdetector para ver si le pasa a más gente.", "Espera y vuelve a probar más tarde.", "No reinicies el router: no servirá de nada."]
   },
   "saturacion-casa": {
     "titulo": "Se usa demasiado la conexión a la vez", "tramo": "uso-interno", "resuelve": "usuario", "esfuerzo": 1,
