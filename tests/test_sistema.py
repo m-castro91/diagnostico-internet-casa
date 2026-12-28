@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from sistema import explicacion as ex
 from sistema.base import PREGUNTAS, limpiar, siguiente_pregunta
 from sistema.motor import SistemaExperto
-from validacion.validar import CASOS, REALES, acierta, comprobar_base
+from validacion.validar import CASOS, REALES, acierta, comprobar_base, contraste, recorridos
 
 RAIZ = Path(__file__).parent.parent
 
@@ -60,7 +60,17 @@ def test_casos(sistema, caso):
     assert acierta(caso, resultado), f"{resultado.tipo} {resultado.nombre} {resultado.fc:.2f}"
 
 
+@pytest.mark.parametrize("sintoma, resultado, coincide", contraste(), ids=lambda x: x["id"] if isinstance(x, dict) else "")
+def test_contraste_con_el_experto(sintoma, resultado, coincide):
+    assert coincide, sintoma["sintoma"]
+
+
 # --- Cuestionario y explicación ---------------------------------------------------
+
+
+def test_todos_los_recorridos_acaban_en_una_conclusion():
+    """Quien responde a todo sin decir «No lo sé» siempre obtiene, al menos, el tramo que falla."""
+    assert recorridos()["ninguna"] == 0
 
 
 @pytest.mark.parametrize("caso", [c for c in CASOS if c["grupo"] == "tipico"], ids=lambda c: c["id"])
@@ -98,6 +108,13 @@ def test_la_explicacion_cita_las_reglas_y_los_hechos(sistema):
     texto = ex.explicar(sistema.diagnosticar(caso["respuestas"]))
     for fragmento in ("La luz de Internet parpadea en rojo", "L06", "D07", "Movistar", "= 0,90"):
         assert fragmento in texto
+
+
+@pytest.mark.parametrize("caso, sobra", [("T05", "Reinicia el router"), ("T39", "Desconecta la VPN")])
+def test_no_pide_repetir_lo_que_ya_se_ha_probado(sistema, caso, sobra):
+    respuestas = next(c for c in CASOS if c["id"] == caso)["respuestas"]
+    pasos = ex.que_hacer(sistema.diagnosticar(respuestas), respuestas)
+    assert pasos and not any(p.startswith(sobra) for p in pasos)
 
 
 # --- Interfaz ---------------------------------------------------------------------
